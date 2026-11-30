@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milk Subscription Plans and Price Calculator | Kaveri Meadows Dairy</title>
+  <meta name="description" content="Price your daily milk: litres per day times delivery days gives your monthly bill. A2 cow milk from ₹90 a litre and buffalo milk from ₹78 a litre, delivered in glass across Erode.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme'), d = localStorage.getItem('dir');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        if (d === 'rtl' || d === 'ltr') document.documentElement.setAttribute('dir', d);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-plans">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header" data-header>
+    <div class="strip">
+      <div class="container strip__inner">
+        <p class="strip__note">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>
+          Order before 9 pm for tomorrow's delivery
+        </p>
+        <p class="strip__meta">Doorstep by 6:30 am across Erode · <a href="tel:+914242265180">+91 424 226 5180</a></p>
+      </div>
+    </div>
+    <div class="header__main">
+      <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="Kaveri Meadows Dairy home">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="logo__can" x="14" y="3" width="12" height="4" rx="1.5"/><path class="logo__can" d="M16 7h8v3.5l5.5 6.5h-19l5.5-6.5z"/><path class="logo__can" d="M10.5 18h19v15a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path class="logo__handle" d="M10.5 21.5c-3.6 0-5 1.6-5 3.8s1.4 3.7 5 3.7M29.5 21.5c3.6 0 5 1.6 5 3.8s-1.4 3.7-5 3.7" fill="none" stroke-width="2" stroke-linecap="round"/><path class="logo__leaf" d="M20 34c-5.2-2.4-6.2-8.6-1.4-13.6 1.3 4.1 6.8 6.4 4.6 11.3-.6 1.2-1.6 1.9-3.2 2.3z"/><path class="logo__rib" d="M20 34c-.2-3.6.2-7.4 1.4-10.6" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="logo__text">Kaveri Meadows <span>Dairy</span></span>
+        </a>
+
+        <nav class="nav" data-nav-list id="site-nav" aria-label="Main">
+          <div class="nav__item" data-dropdown>
+            <button class="nav__link" type="button" data-nav="home" data-dropdown-toggle aria-expanded="false">The Dairy
+              <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="nav__menu">
+              <a href="index.html"><strong>Farm to Doorstep</strong><span>From the 4:30 am milking to your gate</span></a>
+              <a href="home2.html"><strong>For Families</strong><span>Daily milk plans for every household</span></a>
+            </div>
+          </div>
+          <a class="nav__link" href="products.html" data-nav="products">Milk &amp; More</a>
+          <a class="nav__link" href="plans.html" data-nav="plans" aria-current="page">Milk Plans</a>
+          <a class="nav__link" href="our-farm.html" data-nav="farm">Our Farm</a>
+          <a class="nav__link" href="contact.html" data-nav="contact">Reach Us</a>
+          <div class="nav__item" data-dropdown>
+            <button class="nav__link" type="button" data-nav="portal" data-dropdown-toggle aria-expanded="false">My Dairy
+              <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="nav__menu nav__menu--end">
+              <a href="dashboard.html"><strong>Subscriber Dashboard</strong><span>Calendar, skips, add-ons and bills</span></a>
+              <a href="admin-dashboard.html"><strong>Dairy Admin</strong><span>Routes, subscribers and billing</span></a>
+            </div>
+          </div>
+          <div class="nav__extra">
+            <a class="btn btn--primary" href="login.html">Subscriber Login</a>
+          </div>
+        </nav>
+
+        <div class="header__tools">
+          <button class="tool tool--dir" type="button" data-dir-toggle aria-label="Switch between left-to-right and right-to-left layout" title="Switch text direction">
+            <span class="dir-ltr">LTR</span><span class="dir-rtl">RTL</span>
+          </button>
+          <button class="tool tool--theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Switch colour theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+          </button>
+          <a class="btn btn--primary header__cta" href="login.html" data-nav="login">Subscriber Login</a>
+          <button class="tool menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero">
+      <img class="page-hero__img" src="images/hero-plans.jpg" alt="Crates of filled glass milk bottles stacked in the farm dispatch shed before dawn" width="1200" height="600">
+      <div class="container page-hero__inner">
+        <p class="crumbs"><a href="index.html">The Dairy</a><span aria-hidden="true">/</span>Milk Plans</p>
+        <h1>Pay for the milk you drink, by the litre</h1>
+        <p>No tiers and no lock-in. Choose a daily quantity and the days you want it; the month's bill is simple arithmetic.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container calc" data-calc>
+        <div class="calc__inputs">
+          <p class="eyebrow">Plan calculator</p>
+          <h2>Litres a day × days = your month</h2>
+          <fieldset class="calc__group">
+            <legend>Which milk?</legend>
+            <div class="seg">
+              <label><input type="radio" name="milk" value="a2" checked><span>A2 cow milk</span></label>
+              <label><input type="radio" name="milk" value="buffalo"><span>Buffalo milk</span></label>
+            </div>
+          </fieldset>
+          <div class="calc__group">
+            <label class="calc__label" for="calc-litres">Litres per day</label>
+            <div class="stepper">
+              <button type="button" data-step="-0.5" aria-label="Half a litre less">−</button>
+              <input id="calc-litres" name="litres" type="number" min="0.5" max="5" step="0.5" value="1" inputmode="decimal">
+              <button type="button" data-step="0.5" aria-label="Half a litre more">+</button>
+            </div>
+          </div>
+          <fieldset class="calc__group">
+            <legend>Which days?</legend>
+            <div class="seg seg--wrap">
+              <label><input type="radio" name="days" value="31" checked><span>Every day (31)</span></label>
+              <label><input type="radio" name="days" value="16"><span>Alternate days (16)</span></label>
+              <label><input type="radio" name="days" value="23"><span>Weekdays only (23)</span></label>
+              <label><input type="radio" name="days" value="custom"><span>Set my own</span></label>
+            </div>
+            <div class="calc__custom" data-calc-custom hidden>
+              <label class="calc__label" for="calc-days">Number of days in the month</label>
+              <input id="calc-days" name="customdays" type="number" min="1" max="31" value="20">
+            </div>
+            <p class="calc__hint">Day counts are for December 2026.</p>
+          </fieldset>
+        </div>
+        <div class="calc__out" aria-live="polite">
+          <p class="calc__out-label">Your December bill</p>
+          <p class="calc__total" data-calc-total>₹2,852</p>
+          <p class="calc__sum" data-calc-sum>1 L × 31 days × ₹92 a litre</p>
+          <dl class="calc__rows">
+            <div><dt>Cost per day</dt><dd data-calc-day>₹92</dd></div>
+            <div><dt>Rate applied</dt><dd data-calc-rate>₹92 a litre</dd></div>
+            <div><dt>Bottles in rotation</dt><dd data-calc-bottles>2 × 1 L</dd></div>
+            <div><dt>One-time bottle deposit</dt><dd data-calc-deposit>₹100, refundable</dd></div>
+          </dl>
+          <a class="btn btn--butter calc__btn" href="register.html?milk=a2&amp;l=1&amp;d=31" data-calc-link>Subscribe with this plan</a>
+          <p class="calc__fine">Skipped days are credited back to your wallet, so this is the most you would pay.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="head head--split">
+          <div>
+            <p class="eyebrow">Rate card</p>
+            <h2>The more you take, the less a litre costs</h2>
+          </div>
+          <p>Three price bands by daily quantity. Half-litre bottles cost a little more because they take the same washing, filling and carrying as a litre.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="table table--rates">
+            <caption class="sr-only">Subscription prices by daily quantity</caption>
+            <thead>
+              <tr><th scope="col">Daily quantity</th><th scope="col">A2 cow, per day</th><th scope="col">A2 cow, 30 days</th><th scope="col">Buffalo, per day</th><th scope="col">Buffalo, 30 days</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">500 ml <span class="rate-band">₹96 / ₹84 a litre</span></th><td>₹48</td><td>₹1,440</td><td>₹42</td><td>₹1,260</td></tr>
+              <tr><th scope="row">1 litre <span class="rate-band">₹92 / ₹80 a litre</span></th><td>₹92</td><td>₹2,760</td><td>₹80</td><td>₹2,400</td></tr>
+              <tr><th scope="row">1.5 litres <span class="rate-band">₹92 / ₹80 a litre</span></th><td>₹138</td><td>₹4,140</td><td>₹120</td><td>₹3,600</td></tr>
+              <tr><th scope="row">2 litres <span class="rate-band">₹90 / ₹78 a litre</span></th><td>₹180</td><td>₹5,400</td><td>₹156</td><td>₹4,680</td></tr>
+              <tr><th scope="row">3 litres <span class="rate-band">₹90 / ₹78 a litre</span></th><td>₹270</td><td>₹8,100</td><td>₹234</td><td>₹7,020</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="head head--center">
+          <p class="eyebrow">How billing works</p>
+          <h2>One wallet, four moments in the month</h2>
+        </div>
+        <ol class="cycle">
+          <li class="reveal"><span class="cycle__when">On the 20th</span><h3>A reminder</h3><p>A WhatsApp message tells you next month's amount and your wallet balance, with a UPI link if you need to top up.</p></li>
+          <li class="reveal"><span class="cycle__when">On the 25th</span><h3>Next month is booked</h3><p>Every scheduled delivery for the coming month is booked from the wallet. You see it as one line on your bill.</p></li>
+          <li class="reveal"><span class="cycle__when">Any evening, by 9 pm</span><h3>Skip, pause or change</h3><p>A skipped day, a paused week or a smaller quantity is credited back to the wallet straight away.</p></li>
+          <li class="reveal"><span class="cycle__when">The night before</span><h3>Add-ons are charged</h3><p>Curd, paneer or ghee added to a morning is charged when the order closes at 9 pm.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container pause">
+        <figure class="pause__media">
+          <img src="images/plans-gatebag.jpg" alt="A cloth bag with two empty glass milk bottles hanging on a house gate in the morning" width="900" height="1000" loading="lazy">
+        </figure>
+        <div class="pause__body">
+          <p class="eyebrow">Life happens</p>
+          <h2>Going to a wedding in Salem? Pause it.</h2>
+          <p class="lead">Every plan can be changed from your account or by a WhatsApp message to the desk, until 9 pm the evening before.</p>
+          <ul class="pause__list">
+            <li><strong>Skip one day</strong><span>Tap the date on your calendar. The amount is back in the wallet at once.</span></li>
+            <li><strong>Pause a date range</strong><span>Choose a start and end date for a trip. Deliveries restart on their own.</span></li>
+            <li><strong>Vacation mode</strong><span>For an open-ended break. Everything stops until you switch it off.</span></li>
+            <li><strong>Extra for guests</strong><span>Raise tomorrow's quantity by half a litre at a time, just for that day.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="head head--split">
+          <div>
+            <p class="eyebrow">Routes and timings</p>
+            <h2>When the bottles reach your street</h2>
+          </div>
+          <p>Nine riders on six routes; the longer routes are split between two. Your street always gets the same rider. Times are for the first and last doorstep.</p>
+        </div>
+        <ul class="routes">
+          <li><span class="routes__n">Route 1</span><strong>Perundurai Road, Kumalankuttai</strong><span class="routes__time">5:50 to 6:15 am</span><span class="routes__rider">Senthil</span></li>
+          <li><span class="routes__n">Route 2</span><strong>Thindal, Vidya Nagar</strong><span class="routes__time">6:05 to 6:25 am</span><span class="routes__rider">Murugesan</span></li>
+          <li><span class="routes__n">Route 3</span><strong>Veerappanchatram, Chithode Road</strong><span class="routes__time">6:00 to 6:20 am</span><span class="routes__rider">Prakash</span></li>
+          <li><span class="routes__n">Route 4</span><strong>Brough Road, Fort, Periyar Nagar</strong><span class="routes__time">5:55 to 6:20 am</span><span class="routes__rider">Selvaraj</span></li>
+          <li><span class="routes__n">Route 5</span><strong>Sampath Nagar, Nasiyanur Road</strong><span class="routes__time">6:00 to 6:25 am</span><span class="routes__rider">Ganesan</span></li>
+          <li><span class="routes__n">Route 6</span><strong>Surampatti, Kollampalayam</strong><span class="routes__time">6:05 to 6:30 am</span><span class="routes__rider routes__rider--new">From 1 December</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container closing closing--flip">
+        <div class="closing__media">
+          <img src="images/end-plans.jpg" alt="A small girl drinking milk from a steel tumbler at a kitchen doorway in the morning" width="1100" height="900" loading="lazy">
+        </div>
+        <div class="closing__body">
+          <p class="eyebrow">December starts on Tuesday</p>
+          <h2>Sign up by 9 pm on 30 November for a 1 December start</h2>
+          <p class="lead">Join mid-month and you are only charged for the days left. Starting on the 1st keeps your bill to one clean line for the whole of December.</p>
+          <dl class="closing__facts">
+            <div><dt>1 L A2 milk, all of December</dt><dd>₹2,852</dd></div>
+            <div><dt>1 L buffalo milk, all of December</dt><dd>₹2,480</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="register.html">Start a Subscription</a>
+            <a class="link-arrow" href="contact.html">Ask the delivery desk</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html" aria-label="Kaveri Meadows Dairy home">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="logo__can" x="14" y="3" width="12" height="4" rx="1.5"/><path class="logo__can" d="M16 7h8v3.5l5.5 6.5h-19l5.5-6.5z"/><path class="logo__can" d="M10.5 18h19v15a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path class="logo__handle" d="M10.5 21.5c-3.6 0-5 1.6-5 3.8s1.4 3.7 5 3.7M29.5 21.5c3.6 0 5 1.6 5 3.8s-1.4 3.7-5 3.7" fill="none" stroke-width="2" stroke-linecap="round"/><path class="logo__leaf" d="M20 34c-5.2-2.4-6.2-8.6-1.4-13.6 1.3 4.1 6.8 6.4 4.6 11.3-.6 1.2-1.6 1.9-3.2 2.3z"/><path class="logo__rib" d="M20 34c-.2-3.6.2-7.4 1.4-10.6" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="logo__text">Kaveri Meadows <span>Dairy</span></span>
+        </a>
+        <p>Milk from our own Kangayam cows and Murrah buffaloes near Bhavani, in glass bottles at Erode doorsteps by 6:30 every morning.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+          <a href="https://x.com/" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.19L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg></a>
+          <a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/919443021480" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 20l1.2-4.3A8 8 0 1 1 8.4 19L4 20z"/><path fill="currentColor" d="M9.3 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .9-.7 1.7-1.7 1.8-2.9.2-6.3-3-6.5-5.9 0-.6.2-1.2.5-1.6z"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Milk and more">
+        <h2 class="footer__title">Milk &amp; More</h2>
+        <ul>
+          <li><a href="products.html#a2-milk">A2 cow milk</a></li>
+          <li><a href="products.html#buffalo-milk">Buffalo milk</a></li>
+          <li><a href="products.html#curd">Clay-pot curd</a></li>
+          <li><a href="products.html#paneer">Fresh paneer</a></li>
+          <li><a href="products.html#ghee">Bilona ghee</a></li>
+          <li><a href="our-farm.html">Herd, fodder and testing</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Subscribers">
+        <h2 class="footer__title">Subscribers</h2>
+        <ul>
+          <li><a href="plans.html">Milk plans and calculator</a></li>
+          <li><a href="register.html">Start a subscription</a></li>
+          <li><a href="login.html">Subscriber login</a></li>
+          <li><a href="dashboard.html">Subscriber dashboard</a></li>
+          <li><a href="admin-dashboard.html">Dairy admin</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Farm &amp; dispatch</h2>
+        <address>
+          Kalingarayan Canal Road, Jambai<br>Bhavani Taluk, Erode 638312<br>
+          <a href="tel:+914242265180">+91 424 226 5180</a><br>
+          <a href="mailto:hello@kaverimeadows.in">hello@kaverimeadows.in</a>
+        </address>
+        <p class="footer__hours">Delivery desk <bdi>5:00 am to 9:00 pm</bdi>, all days<br>Farm visits Sunday <bdi>7:00 to 10:00 am</bdi></p>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p>© <span data-year>2026</span> Kaveri Meadows Dairy. FSSAI licence 12426008000317.</p>
+      <p>Glass bottles carry a ₹50 refundable deposit. Prices include GST where it applies.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dairy Admin | Kaveri Meadows Dairy operations</title>
+  <meta name="description" content="Kaveri Meadows operations dashboard: tomorrow's delivery sheet by route, subscribers, pause and vacation requests, billing and milk collected against milk delivered.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme'), d = localStorage.getItem('dir');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        if (d === 'rtl' || d === 'ltr') document.documentElement.setAttribute('dir', d);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-admin-dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header" data-header>
+    <div class="strip">
+      <div class="container strip__inner">
+        <p class="strip__note">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></svg>
+          Order before 9 pm for tomorrow's delivery
+        </p>
+        <p class="strip__meta">Doorstep by 6:30 am across Erode · <a href="tel:+914242265180">+91 424 226 5180</a></p>
+      </div>
+    </div>
+    <div class="header__main">
+      <div class="container header__inner">
+        <a class="logo" href="index.html" aria-label="Kaveri Meadows Dairy home">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="logo__can" x="14" y="3" width="12" height="4" rx="1.5"/><path class="logo__can" d="M16 7h8v3.5l5.5 6.5h-19l5.5-6.5z"/><path class="logo__can" d="M10.5 18h19v15a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path class="logo__handle" d="M10.5 21.5c-3.6 0-5 1.6-5 3.8s1.4 3.7 5 3.7M29.5 21.5c3.6 0 5 1.6 5 3.8s-1.4 3.7-5 3.7" fill="none" stroke-width="2" stroke-linecap="round"/><path class="logo__leaf" d="M20 34c-5.2-2.4-6.2-8.6-1.4-13.6 1.3 4.1 6.8 6.4 4.6 11.3-.6 1.2-1.6 1.9-3.2 2.3z"/><path class="logo__rib" d="M20 34c-.2-3.6.2-7.4 1.4-10.6" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="logo__text">Kaveri Meadows <span>Dairy</span></span>
+        </a>
+
+        <nav class="nav" data-nav-list id="site-nav" aria-label="Main">
+          <div class="nav__item" data-dropdown>
+            <button class="nav__link" type="button" data-nav="home" data-dropdown-toggle aria-expanded="false">The Dairy
+              <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="nav__menu">
+              <a href="index.html"><strong>Farm to Doorstep</strong><span>From the 4:30 am milking to your gate</span></a>
+              <a href="home2.html"><strong>For Families</strong><span>Daily milk plans for every household</span></a>
+            </div>
+          </div>
+          <a class="nav__link" href="products.html" data-nav="products">Milk &amp; More</a>
+          <a class="nav__link" href="plans.html" data-nav="plans">Milk Plans</a>
+          <a class="nav__link" href="our-farm.html" data-nav="farm">Our Farm</a>
+          <a class="nav__link" href="contact.html" data-nav="contact">Reach Us</a>
+          <div class="nav__item" data-dropdown>
+            <button class="nav__link" type="button" data-nav="portal" data-dropdown-toggle aria-expanded="false">My Dairy
+              <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="nav__menu nav__menu--end">
+              <a href="dashboard.html"><strong>Subscriber Dashboard</strong><span>Calendar, skips, add-ons and bills</span></a>
+              <a href="admin-dashboard.html"><strong>Dairy Admin</strong><span>Routes, subscribers and billing</span></a>
+            </div>
+          </div>
+          <div class="nav__extra">
+            <a class="btn btn--primary" href="login.html">Subscriber Login</a>
+          </div>
+        </nav>
+
+        <div class="header__tools">
+          <button class="tool tool--dir" type="button" data-dir-toggle aria-label="Switch between left-to-right and right-to-left layout" title="Switch text direction">
+            <span class="dir-ltr">LTR</span><span class="dir-rtl">RTL</span>
+          </button>
+          <button class="tool tool--theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Switch colour theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+          </button>
+          <a class="btn btn--primary header__cta" href="login.html" data-nav="login">Subscriber Login</a>
+          <button class="tool menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<div class="dash dash--admin" data-admin>
+      <aside class="dash__side">
+        <a class="logo dash__logo" href="index.html" aria-label="Kaveri Meadows Dairy, back to the website">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="logo__can" x="14" y="3" width="12" height="4" rx="1.5"/><path class="logo__can" d="M16 7h8v3.5l5.5 6.5h-19l5.5-6.5z"/><path class="logo__can" d="M10.5 18h19v15a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path class="logo__handle" d="M10.5 21.5c-3.6 0-5 1.6-5 3.8s1.4 3.7 5 3.7M29.5 21.5c3.6 0 5 1.6 5 3.8s-1.4 3.7-5 3.7" fill="none" stroke-width="2" stroke-linecap="round"/><path class="logo__leaf" d="M20 34c-5.2-2.4-6.2-8.6-1.4-13.6 1.3 4.1 6.8 6.4 4.6 11.3-.6 1.2-1.6 1.9-3.2 2.3z"/><path class="logo__rib" d="M20 34c-.2-3.6.2-7.4 1.4-10.6" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="logo__text">Kaveri Meadows <span>Dairy</span></span>
+        </a>
+        <nav class="dash__nav" data-nav-list id="dash-nav" aria-label="Admin sections">
+          <a href="#overview" data-nav="admin" aria-current="page" data-dash-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg>Overview</a>
+          <a href="#sheet" data-dash-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M10 11h5M10 14.5h5M10 18h3"/></svg>Delivery sheet</a>
+          <a href="#subscribers" data-dash-link><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.3"/><path d="M3 19.5c.9-3.3 3.2-4.8 6-4.8s5.1 1.5 6 4.8M16 6.5a3 3 0 0 1 0 5.5M18 14.8c1.6.6 2.6 2 3 4.7"/></svg>Subscribers</a>
+          <a href="#requests" data-dash-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>Pause requests</a>
+          <a href="#milk" data-dash-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V5M15 20v-8M20 20V8"/></svg>Milk balance</a>
+          <a href="#billing" data-dash-link><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M3.5 10h17M15 15h2.5"/></svg>Billing</a>
+          <p class="dash__group">Account</p>
+          <a class="dash__signout" href="login.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5H6.5v15H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg>Log out</a>
+        </nav>
+      </aside>
+
+      <div class="dash__main">
+        <header class="dash__top">
+          <button class="tool menu-btn dash__menu" type="button" data-menu-toggle aria-controls="dash-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="dash__heading">
+            <p class="dash__crumb">Dairy admin · Jambai dispatch · Saturday 28 November 2026</p>
+            <h1><span class="t-long">Dispatch for Sunday 29 November</span><span class="t-short">Dispatch, Sun 29 Nov</span></h1>
+          </div>
+          <div class="dash__tools">
+            <button class="tool tool--dir" type="button" data-dir-toggle aria-label="Switch between left-to-right and right-to-left layout" title="Switch text direction">
+              <span class="dir-ltr">LTR</span><span class="dir-rtl">RTL</span>
+            </button>
+            <button class="tool tool--theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Switch colour theme">
+              <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
+            </button>
+            <div class="dash__profile">
+              <span class="dash__avatar">KP</span>
+              <span class="dash__who"><strong>Karthik Palanisamy</strong><span>Operations · Jambai farm</span></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="dash__content">
+          <noscript><p class="panel">The admin dashboard needs JavaScript to show the delivery data.</p></noscript>
+
+          <section id="overview" class="dash-sec" aria-labelledby="aov-title">
+            <div class="ov-head"><h2 id="aov-title">Overview</h2><button class="link-btn link-btn--muted" type="button" data-admin-reset>Start over</button></div>
+            <div class="tiles">
+              <div class="tile tile--green">
+                <p class="tile__label">Active subscribers</p>
+                <p class="tile__value" data-a-subs>0</p>
+                <p class="tile__note" data-a-subs-note>on five routes</p>
+              </div>
+              <div class="tile">
+                <p class="tile__label">Litres for tomorrow</p>
+                <p class="tile__value" data-a-litres>0 L</p>
+                <p class="tile__note" data-a-litres-note></p>
+              </div>
+              <div class="tile">
+                <p class="tile__label">Paused tomorrow</p>
+                <p class="tile__value" data-a-pauses>0</p>
+                <p class="tile__note" data-a-pauses-note></p>
+              </div>
+              <div class="tile">
+                <p class="tile__label">Payments due</p>
+                <p class="tile__value" data-a-due>₹0</p>
+                <p class="tile__note" data-a-due-note></p>
+              </div>
+            </div>
+          </section>
+
+          <section id="sheet" class="panel" aria-labelledby="sh-title">
+            <div class="panel__head">
+              <div>
+                <h2 id="sh-title">Tomorrow's delivery sheet</h2>
+                <p>Sunday 29 November · orders closed at 9 pm · loading starts 5:35 am</p>
+              </div>
+              <span class="chip chip--plain" data-sheet-chip>Loaded: 0 of 5 routes</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--dash table--sheet">
+                <caption class="sr-only">Litres and items per route for tomorrow</caption>
+                <thead><tr><th scope="col">Route</th><th scope="col">Rider</th><th scope="col">Homes</th><th scope="col">A2 cow</th><th scope="col">Buffalo</th><th scope="col">Curd</th><th scope="col">Paneer</th><th scope="col">Ghee</th><th scope="col">Loading</th></tr></thead>
+                <tbody data-sheet></tbody>
+                <tfoot data-sheet-total></tfoot>
+              </table>
+            </div>
+          </section>
+
+          <section id="subscribers" class="panel" aria-labelledby="sb-title">
+            <div class="panel__head">
+              <div>
+                <h2 id="sb-title">Subscribers</h2>
+                <p data-sub-count>Accounts with activity this week</p>
+              </div>
+              <div class="sub-tools">
+                <label class="sr-only" for="sub-search">Search subscribers</label>
+                <input id="sub-search" type="search" placeholder="Search name, ID, area or phone" data-sub-search>
+                <label class="sr-only" for="sub-route">Filter by route</label>
+                <select id="sub-route" data-sub-route>
+                  <option value="all">All routes</option>
+                  <option value="1">Route 1 · Perundurai Road</option>
+                  <option value="2">Route 2 · Thindal</option>
+                  <option value="3">Route 3 · Veerappanchatram</option>
+                  <option value="4">Route 4 · Brough Road</option>
+                  <option value="5">Route 5 · Sampath Nagar</option>
+                  <option value="6">Route 6 · Surampatti</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--dash">
+                <caption class="sr-only">Subscriber accounts</caption>
+                <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Area</th><th scope="col">Plan</th><th scope="col">Tomorrow</th><th scope="col">Wallet</th><th scope="col">Action</th></tr></thead>
+                <tbody data-subs></tbody>
+              </table>
+            </div>
+            <p class="empty-note" data-sub-empty hidden>No subscriber matches that search.</p>
+          </section>
+
+          <div class="dash-grid dash-grid--even">
+            <section id="requests" class="panel" aria-labelledby="rq-title">
+              <div class="panel__head">
+                <div>
+                  <h2 id="rq-title">Pause and vacation requests</h2>
+                  <p>Sent by WhatsApp or from the subscriber app after a route was printed.</p>
+                </div>
+              </div>
+              <ul class="req" data-requests></ul>
+            </section>
+
+            <section id="milk" class="panel" aria-labelledby="mk-title">
+              <div class="panel__head">
+                <div>
+                  <h2 id="mk-title">Milk collected and delivered</h2>
+                  <p>Litres per day, 22 to 28 November</p>
+                </div>
+              </div>
+              <div class="wk" data-week role="img" aria-label="Bar chart of litres collected at milking and litres delivered as milk each day"></div>
+              <ul class="legend">
+                <li><i class="lg lg--coll"></i>Collected at milking</li>
+                <li><i class="lg lg--deliv"></i>Delivered as milk</li>
+              </ul>
+              <dl class="wk-sum" data-week-sum></dl>
+            </section>
+          </div>
+
+          <section id="billing" class="panel" aria-labelledby="bi-title">
+            <div class="panel__head">
+              <div>
+                <h2 id="bi-title">December billing</h2>
+                <p>Booked from wallets on 25 November. Accounts below zero owe the difference.</p>
+              </div>
+              <div class="seg-mini" role="group" aria-label="Show bills">
+                <button type="button" data-bill-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-bill-filter="due" aria-pressed="false">Due</button>
+                <button type="button" data-bill-filter="paid" aria-pressed="false">Paid</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--dash">
+                <caption class="sr-only">December bills by account</caption>
+                <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">December booked</th><th scope="col">Wallet</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+                <tbody data-bills-admin></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html" aria-label="Kaveri Meadows Dairy home">
+          <svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><rect class="logo__can" x="14" y="3" width="12" height="4" rx="1.5"/><path class="logo__can" d="M16 7h8v3.5l5.5 6.5h-19l5.5-6.5z"/><path class="logo__can" d="M10.5 18h19v15a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path class="logo__handle" d="M10.5 21.5c-3.6 0-5 1.6-5 3.8s1.4 3.7 5 3.7M29.5 21.5c3.6 0 5 1.6 5 3.8s-1.4 3.7-5 3.7" fill="none" stroke-width="2" stroke-linecap="round"/><path class="logo__leaf" d="M20 34c-5.2-2.4-6.2-8.6-1.4-13.6 1.3 4.1 6.8 6.4 4.6 11.3-.6 1.2-1.6 1.9-3.2 2.3z"/><path class="logo__rib" d="M20 34c-.2-3.6.2-7.4 1.4-10.6" fill="none" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span class="logo__text">Kaveri Meadows <span>Dairy</span></span>
+        </a>
+        <p>Milk from our own Kangayam cows and Murrah buffaloes near Bhavani, in glass bottles at Erode doorsteps by 6:30 every morning.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+          <a href="https://x.com/" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.19L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg></a>
+          <a href="https://www.youtube.com/" aria-label="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a>
+          <a href="https://wa.me/919443021480" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 20l1.2-4.3A8 8 0 1 1 8.4 19L4 20z"/><path fill="currentColor" d="M9.3 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.6 1.1 1.5 2 2.7 2.6l.7-.8c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .9-.7 1.7-1.7 1.8-2.9.2-6.3-3-6.5-5.9 0-.6.2-1.2.5-1.6z"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Milk and more">
+        <h2 class="footer__title">Milk &amp; More</h2>
+        <ul>
+          <li><a href="products.html#a2-milk">A2 cow milk</a></li>
+          <li><a href="products.html#buffalo-milk">Buffalo milk</a></li>
+          <li><a href="products.html#curd">Clay-pot curd</a></li>
+          <li><a href="products.html#paneer">Fresh paneer</a></li>
+          <li><a href="products.html#ghee">Bilona ghee</a></li>
+          <li><a href="our-farm.html">Herd, fodder and testing</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Subscribers">
+        <h2 class="footer__title">Subscribers</h2>
+        <ul>
+          <li><a href="plans.html">Milk plans and calculator</a></li>
+          <li><a href="register.html">Start a subscription</a></li>
+          <li><a href="login.html">Subscriber login</a></li>
+          <li><a href="dashboard.html">Subscriber dashboard</a></li>
+          <li><a href="admin-dashboard.html">Dairy admin</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">Farm &amp; dispatch</h2>
+        <address>
+          Kalingarayan Canal Road, Jambai<br>Bhavani Taluk, Erode 638312<br>
+          <a href="tel:+914242265180">+91 424 226 5180</a><br>
+          <a href="mailto:hello@kaverimeadows.in">hello@kaverimeadows.in</a>
+        </address>
+        <p class="footer__hours">Delivery desk <bdi>5:00 am to 9:00 pm</bdi>, all days<br>Farm visits Sunday <bdi>7:00 to 10:00 am</bdi></p>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <p>© <span data-year>2026</span> Kaveri Meadows Dairy. FSSAI licence 12426008000317.</p>
+      <p>Glass bottles carry a ₹50 refundable deposit. Prices include GST where it applies.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <script src="js/main.js"></script>
+</body>
+</html>
